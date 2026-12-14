@@ -39,6 +39,7 @@ html, body {
   font-size: 14px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 .num {
@@ -212,6 +213,8 @@ html, body {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 14px 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-header {
@@ -555,7 +558,7 @@ html, body {
 
 @media (max-width: 1180px) {
   .workspace-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -563,10 +566,15 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .chart-box {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .chip-row {
@@ -832,27 +840,23 @@ table.leaderboard tbody tr.selected-row {
 
   .header-controls {
     width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 2px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
-  .header-controls::-webkit-scrollbar {
-    display: none;
+  .segmented {
+    max-width: 100%;
   }
 
   .seg-btn {
-    padding: 5px 9px;
-    font-size: 12px;
+    padding: 4px 8px;
+    font-size: 11.5px;
   }
 
   .action-btn {
-    padding: 5px 9px;
-    font-size: 12px;
+    padding: 5px 8px;
+    font-size: 11.5px;
     white-space: nowrap;
-    flex-shrink: 0;
   }
 
   .app-main {
@@ -863,6 +867,11 @@ table.leaderboard tbody tr.selected-row {
   .panel {
     padding: 12px;
     border-radius: 10px;
+  }
+
+  .panel-header {
+    gap: 8px;
+    margin-bottom: 10px;
   }
 
   .timeline-top {
@@ -876,10 +885,10 @@ table.leaderboard tbody tr.selected-row {
   }
 
   .date-picker {
-    flex: 1 1 120px;
+    flex: 1 1 112px;
     min-width: 0;
-    padding: 6px 7px;
-    font-size: 12.5px;
+    padding: 6px 6px;
+    font-size: 12px;
   }
 
   .timeline-hint {
@@ -888,24 +897,19 @@ table.leaderboard tbody tr.selected-row {
 
   .preset-group {
     width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .preset-group::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
   }
 
   .preset-btn {
-    flex-shrink: 0;
-    padding: 5px 10px;
+    padding: 5px 4px;
+    text-align: center;
+    font-size: 11.5px;
   }
 
   .scrubber-wrap {
-    height: 84px;
+    height: 82px;
   }
 
   .scrubber-handle {
@@ -918,6 +922,14 @@ table.leaderboard tbody tr.selected-row {
     height: 44px;
   }
 
+  .scrubber-axis {
+    font-size: 10.5px;
+  }
+
+  .scrubber-axis span:nth-child(even) {
+    display: none;
+  }
+
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
@@ -925,6 +937,20 @@ table.leaderboard tbody tr.selected-row {
 
   .kpi-card {
     padding: 8px 10px;
+  }
+
+  .kpi-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 11px;
+  }
+
+  .kpi-label span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
   }
 
   .kpi-value {
@@ -944,7 +970,7 @@ table.leaderboard tbody tr.selected-row {
     width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 2px;
+    padding-bottom: 4px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
