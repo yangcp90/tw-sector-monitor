@@ -126,11 +126,15 @@ function App() {
     );
   }, [marketData, benchmarkTicker]);
 
+  // Single-day mode: when startIdx === endIdx (e.g. 12/23 -> 12/23), anchor to previous trading day's close
+  const isSingleDay = startIdx === endIdx;
+  const baseIdx = isSingleDay ? Math.max(0, startIdx - 1) : startIdx;
+
   // Evaluate metrics across the selected date window
   const evaluated = React.useMemo(() => {
     if (!marketData) return null;
-    return evaluateMarketWindow(marketData, benchmarkTicker, startIdx, endIdx, aggMode);
-  }, [marketData, benchmarkTicker, startIdx, endIdx, aggMode]);
+    return evaluateMarketWindow(marketData, benchmarkTicker, baseIdx, endIdx, aggMode);
+  }, [marketData, benchmarkTicker, baseIdx, endIdx, aggMode]);
 
   // Filter & sort sectors
   const filteredSectors = React.useMemo(() => {
@@ -217,8 +221,8 @@ function App() {
 
   const windowDates = React.useMemo(() => {
     if (!marketData) return [];
-    return marketData.dates.slice(startIdx, endIdx + 1);
-  }, [marketData, startIdx, endIdx]);
+    return marketData.dates.slice(baseIdx, endIdx + 1);
+  }, [marketData, baseIdx, endIdx]);
 
   // Build trend chart series (either selected sectors OR individual stocks of selectedSector)
   const trendSeriesItems = React.useMemo(() => {
@@ -229,7 +233,7 @@ function App() {
         id: st.ticker,
         name: `${st.name} (${st.code})`,
         color: LINE_PALETTE[idx % LINE_PALETTE.length],
-        curve: computeCumulativeCurve(marketData.prices[st.ticker], startIdx, endIdx),
+        curve: computeCumulativeCurve(marketData.prices[st.ticker], baseIdx, endIdx),
         highlight: true,
       }));
     }
@@ -243,7 +247,7 @@ function App() {
           id: sec.id,
           name: sec.name,
           color: LINE_PALETTE[idx % LINE_PALETTE.length],
-          curve: computeSectorCurve(marketData, sec, startIdx, endIdx, aggMode),
+          curve: computeSectorCurve(marketData, sec, baseIdx, endIdx, aggMode),
           highlight: sec.id === selectedSector?.id,
         };
       })
@@ -254,7 +258,7 @@ function App() {
     showStocksOnChart,
     selectedSector,
     activeOverlaySectorIds,
-    startIdx,
+    baseIdx,
     endIdx,
     aggMode,
   ]);
@@ -457,7 +461,9 @@ function App() {
                   ${formatPct(evaluated.benchmarkReturn)}
                 </div>
                 <div class="kpi-sub num">
-                  ${marketData.dates[startIdx]} → ${marketData.dates[endIdx]}
+                  ${isSingleDay
+                    ? `${marketData.dates[endIdx]} 單日（對比前收 ${marketData.dates[baseIdx]}）`
+                    : `${marketData.dates[startIdx]} → ${marketData.dates[endIdx]}`}
                 </div>
               </div>
 
@@ -621,7 +627,7 @@ function App() {
                       </span>
                     </div>
                     <div class="panel-subtitle">
-                      以 ${marketData.dates[startIdx]} 收盤為 0%，追蹤各族群與 ${benchmarkMeta.code} 的波段分歧點
+                      以 ${marketData.dates[baseIdx]} 收盤為 0%，追蹤各族群與 ${benchmarkMeta.code} 的${isSingleDay ? "單日強弱變化" : "波段分歧點"}
                     </div>
                   </div>
 

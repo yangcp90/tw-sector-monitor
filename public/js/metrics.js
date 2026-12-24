@@ -198,6 +198,12 @@ export function getPresetRange(dates, preset) {
   const [y, m] = lastDate.split("-");
 
   switch (preset) {
+    case "1D":
+      return [endIdx, endIdx];
+    case "2D":
+      return [Math.max(0, endIdx - 2), endIdx];
+    case "3D":
+      return [Math.max(0, endIdx - 3), endIdx];
     case "5D":
       return [Math.max(0, endIdx - 5), endIdx];
     case "10D":
@@ -206,6 +212,8 @@ export function getPresetRange(dates, preset) {
       return [Math.max(0, endIdx - 20), endIdx];
     case "60D":
       return [Math.max(0, endIdx - 60), endIdx];
+    case "120D":
+      return [Math.max(0, endIdx - 120), endIdx];
     case "MTD": {
       const monthStart = `${y}-${m}-01`;
       // Anchor to last trading day BEFORE monthStart so MTD measures full month return

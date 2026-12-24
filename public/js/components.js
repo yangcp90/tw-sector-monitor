@@ -34,8 +34,10 @@ export function TimelineScrubber({
 
   const n = dates.length;
   const maxIdx = Math.max(1, n - 1);
+  const isSingleDay = startIdx === endIdx;
+  const effectiveBaseIdx = isSingleDay ? Math.max(0, startIdx - 1) : startIdx;
 
-  const leftPct = (startIdx / maxIdx) * 100;
+  const leftPct = (effectiveBaseIdx / maxIdx) * 100;
   const rightPct = (endIdx / maxIdx) * 100;
 
   // Build normalized SVG polyline for benchmark price history
@@ -91,29 +93,30 @@ export function TimelineScrubber({
       if (!origin) return;
 
       if (dragMode === "left") {
-        const nextStart = Math.min(idx, origin.endIdx - 1);
+        const nextStart = Math.min(idx, origin.endIdx);
         onChangeRange(Math.max(0, nextStart), origin.endIdx, null);
       } else if (dragMode === "right") {
-        const nextEnd = Math.max(idx, origin.startIdx + 1);
+        const nextEnd = Math.max(idx, origin.startIdx);
         onChangeRange(origin.startIdx, Math.min(maxIdx, nextEnd), null);
       } else if (dragMode === "window") {
         const delta = idx - origin.anchorIdx;
         const span = origin.endIdx - origin.startIdx;
         let nextStart = origin.startIdx + delta;
         let nextEnd = nextStart + span;
-        if (nextStart < 0) {
-          nextStart = 0;
-          nextEnd = span;
+        const minStart = span === 0 ? 1 : 0;
+        if (nextStart < minStart) {
+          nextStart = minStart;
+          nextEnd = nextStart + span;
         }
         if (nextEnd > maxIdx) {
           nextEnd = maxIdx;
-          nextStart = Math.max(0, maxIdx - span);
+          nextStart = Math.max(minStart, maxIdx - span);
         }
         onChangeRange(nextStart, nextEnd, null);
       } else if (dragMode === "brush") {
         const a = Math.min(origin.anchorIdx, idx);
         const b = Math.max(origin.anchorIdx, idx);
-        if (b > a) onChangeRange(a, b, null);
+        if (b >= a) onChangeRange(b === a ? Math.max(1, a) : a, Math.max(1, b), null);
       }
     };
 
@@ -145,10 +148,27 @@ export function TimelineScrubber({
     setDragMode(mode);
   };
 
-  const presets = ["5D", "10D", "20D", "60D", "MTD", "YTD", "1Y", "3Y"];
+  const presets = ["1D", "2D", "3D", "5D", "10D", "20D", "60D", "120D", "MTD", "YTD", "1Y", "3Y"];
   const startDate = dates[startIdx] || "";
   const endDate = dates[endIdx] || "";
-  const tradingDays = endIdx - startIdx;
+  const prevCloseDate = dates[effectiveBaseIdx] || "";
+  const tradingDays = endIdx - effectiveBaseIdx;
+
+  const shiftWindow = (delta) => {
+    const span = endIdx - startIdx;
+    const minStart = span === 0 ? 1 : 0;
+    let nextStart = startIdx + delta;
+    let nextEnd = endIdx + delta;
+    if (nextStart < minStart) {
+      nextStart = minStart;
+      nextEnd = nextStart + span;
+    }
+    if (nextEnd > maxIdx) {
+      nextEnd = maxIdx;
+      nextStart = Math.max(minStart, nextEnd - span);
+    }
+    onChangeRange(nextStart, nextEnd, null);
+  };
 
   // Axis ticks along the 3-year scrubber
   const axisLabels = React.useMemo(() => {
@@ -172,12 +192,17 @@ export function TimelineScrubber({
             class="date-picker num"
             aria-label="起始日期"
             min=${dates[0] || ""}
-            max=${endDate}
+            max=${dates[n - 1] || ""}
             value=${startDate}
             onChange=${(e) => {
               if (!e.target.value) return;
               const idx = findDateIndex(dates, e.target.value, true);
-              onChangeRange(Math.min(idx, endIdx - 1), endIdx, null);
+              if (idx >= endIdx) {
+                const single = Math.max(1, idx);
+                onChangeRange(single, single, null);
+              } else {
+                onChangeRange(idx, endIdx, null);
+              }
             }}
           />
           <span style=${{ color: "#64748b", fontWeight: 700 }}>→</span>
@@ -185,18 +210,45 @@ export function TimelineScrubber({
             type="date"
             class="date-picker num"
             aria-label="結束日期"
-            min=${startDate}
+            min=${dates[0] || ""}
             max=${dates[n - 1] || ""}
             value=${endDate}
             onChange=${(e) => {
               if (!e.target.value) return;
               const idx = findDateIndex(dates, e.target.value, true);
-              onChangeRange(startIdx, Math.max(idx, startIdx + 1), null);
+              if (idx <= startIdx) {
+                const single = Math.max(1, idx);
+                onChangeRange(single, single, null);
+              } else {
+                onChangeRange(startIdx, idx, null);
+              }
             }}
           />
-          <span class="days-pill num">${tradingDays} 個交易日</span>
+          <div class="step-group" role="group" aria-label="逐日平移區間">
+            <button
+              class="step-btn"
+              disabled=${startIdx <= (isSingleDay ? 1 : 0)}
+              onClick=${() => shiftWindow(-1)}
+              title="區間往前移動 1 個交易日"
+            >
+              ◀
+            </button>
+            <button
+              class="step-btn"
+              disabled=${endIdx >= maxIdx}
+              onClick=${() => shiftWindow(1)}
+              title="區間往後移動 1 個交易日"
+            >
+              ▶
+            </button>
+          </div>
+          <span class="days-pill num">
+            ${isSingleDay
+              ? `單日（對比前收 ${prevCloseDate.slice(5)}）`
+              : `${tradingDays} 個交易日`}
+          </span>
           <span class="timeline-hint" style=${{ fontSize: "11.5px", color: "#64748b" }}>
-            （可拖拉下方 ${benchmarkLabel} 走勢雙滑桿或整個藍色區間）
+            （起訖選同一天即可看單日漲跌；點 ◀ ▶ 逐日切換）
           </span>
         </div>
 
@@ -241,7 +293,11 @@ export function TimelineScrubber({
 
         <div
           class="scrubber-window"
-          style=${{ left: `${leftPct}%`, width: `${Math.max(0.5, rightPct - leftPct)}%` }}
+          style=${{
+            left: `${leftPct}%`,
+            width: `${Math.max(0.5, rightPct - leftPct)}%`,
+            minWidth: "6px",
+          }}
           onMouseDown=${(e) => startDrag("window", e)}
           onTouchStart=${(e) => startDrag("window", e)}
           title="拖動整個區間平移時間軸"
