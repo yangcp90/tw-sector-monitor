@@ -1,6 +1,6 @@
 # 台美股產業相對強弱監控台 (TW / US Sector RS Monitor)
 
-互動式波段產業輪動監控網頁，支援手機與電腦瀏覽，涵蓋 **台股 36 組細分次族群** 與 **美股 33 組核心聚落**，自由拖拉近 3 年還原權息時間軸，即時比較各族群與基準指數（`0050` / `TAIEX` / `OTC` / `SOX` / `QQQ` / `SPY`）的相對強弱（Alpha）。
+互動式波段產業輪動監控網頁，支援手機與電腦瀏覽，涵蓋 **台股 43 組細分次族群** 與 **美股 34 組核心聚落**，自由拖拉近 3 年還原權息時間軸，即時比較各族群與基準指數（`0050` / `TAIEX` / `OTC` / `SOX` / `QQQ` / `SPY`）的相對強弱（Alpha）。
 
 ---
 
@@ -42,7 +42,7 @@ python3 server.py
 
 ## 三、專案結構
 
-- `config/sectors.json`：台股 36 類 + 美股 33 類細分族群與 Key Players 設定檔
+- `config/sectors.json`：台股 43 類 + 美股 34 類細分族群與 Key Players 設定檔
 - `scripts/fetch_data.py`：零依賴 Python 平行抓資料腳本（Yahoo Finance 還原權息 + FinMind 官方櫃買指數）
 - `.github/workflows/deploy-pages.yml`：GitHub Pages 自動部署與每日雙市場盤後排程
 - `server.py`：本機網頁伺服器與線上更新／設定 API

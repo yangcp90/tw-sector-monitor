@@ -141,8 +141,12 @@ export function RankingBarChart({
           const stockLines = s.stocks
             .map((st) => {
               const c = st.ret == null ? "#64748b" : st.ret >= 0 ? palette.up : palette.down;
+              const overlapTag =
+                st.otherSectors && st.otherSectors.length
+                  ? ` <span style="color:#a78bfa;font-size:10.5px">[跨]</span>`
+                  : "";
               return `<div style="display:flex;justify-content:space-between;gap:16px;font-size:12px;">
-                <span style="color:#cbd5e1">${st.name} <span style="color:#64748b">${st.code}</span></span>
+                <span style="color:#cbd5e1">${st.name} <span style="color:#64748b">${st.code}</span>${overlapTag}</span>
                 <span style="color:${c};font-weight:700;font-variant-numeric:tabular-nums">${formatPct(st.ret)}</span>
               </div>`;
             })

@@ -21,15 +21,27 @@
       ],
       "sectors": [
         {
-          "id": "tw_ic_design",
-          "name": "一般 IC 設計",
+          "id": "tw_highspeed_ic",
+          "name": "高速介面與伺服器 IC",
           "group": "semiconductor",
-          "description": "手機、網通、驅動 IC、伺服器管理晶片",
+          "description": "伺服器 BMC、PCIe / USB4 高速傳輸與邊緣 AI 旗艦晶片",
           "stocks": [
-            { "ticker": "2454.TW", "code": "2454", "name": "聯發科" },
+            { "ticker": "5274.TWO", "code": "5274", "name": "信驊" },
+            { "ticker": "5269.TW", "code": "5269", "name": "祥碩" },
+            { "ticker": "4966.TWO", "code": "4966", "name": "譜瑞-KY" },
+            { "ticker": "2454.TW", "code": "2454", "name": "聯發科" }
+          ]
+        },
+        {
+          "id": "tw_consumer_ic",
+          "name": "驅動與消費性 IC",
+          "group": "semiconductor",
+          "description": "面板驅動 IC、網通晶片、觸控與筆電周邊 IC",
+          "stocks": [
             { "ticker": "3034.TW", "code": "3034", "name": "聯詠" },
             { "ticker": "2379.TW", "code": "2379", "name": "瑞昱" },
-            { "ticker": "5274.TWO", "code": "5274", "name": "信驊" }
+            { "ticker": "2458.TW", "code": "2458", "name": "義隆" },
+            { "ticker": "4961.TW", "code": "4961", "name": "天鈺" }
           ]
         },
         {
@@ -46,14 +58,14 @@
           ]
         },
         {
-          "id": "tw_foundry",
-          "name": "晶圓代工",
+          "id": "tw_mature_foundry",
+          "name": "成熟製程晶圓代工",
           "group": "semiconductor",
-          "description": "先進製程與成熟製程晶圓代工",
+          "description": "8 吋 / 12 吋成熟與特殊製程代工（不混入台積電避免扭曲）",
           "stocks": [
-            { "ticker": "2330.TW", "code": "2330", "name": "台積電" },
             { "ticker": "2303.TW", "code": "2303", "name": "聯電" },
-            { "ticker": "5347.TWO", "code": "5347", "name": "世界" }
+            { "ticker": "5347.TWO", "code": "5347", "name": "世界" },
+            { "ticker": "6770.TW", "code": "6770", "name": "力積電" }
           ]
         },
         {
@@ -326,18 +338,33 @@
           "stocks": [
             { "ticker": "3714.TW", "code": "3714", "name": "富采" },
             { "ticker": "2393.TW", "code": "2393", "name": "億光" },
-            { "ticker": "2301.TW", "code": "2301", "name": "光寶科" }
+            { "ticker": "2426.TW", "code": "2426", "name": "鼎元" },
+            { "ticker": "5244.TW", "code": "5244", "name": "弘凱" }
           ]
         },
         {
-          "id": "tw_networking",
-          "name": "網通設備",
+          "id": "tw_cpe_broadband",
+          "name": "CPE / 寬頻網通",
           "group": "telecom",
-          "description": "資料中心 400G/800G 交換器與 Wi-Fi 7",
+          "hot": true,
+          "description": "Wi-Fi 7 路由器、5G FWA、電信寬頻終端設備",
+          "stocks": [
+            { "ticker": "4906.TW", "code": "4906", "name": "正文" },
+            { "ticker": "3596.TW", "code": "3596", "name": "智易" },
+            { "ticker": "5388.TW", "code": "5388", "name": "中磊" },
+            { "ticker": "3704.TW", "code": "3704", "name": "合勤控" }
+          ]
+        },
+        {
+          "id": "tw_switch_net",
+          "name": "高速交換器與企業網通",
+          "group": "telecom",
+          "description": "資料中心 400G/800G 白牌交換器與企業網路設備",
           "stocks": [
             { "ticker": "2345.TW", "code": "2345", "name": "智邦" },
             { "ticker": "6285.TW", "code": "6285", "name": "啟碁" },
-            { "ticker": "5388.TW", "code": "5388", "name": "中磊" }
+            { "ticker": "3558.TWO", "code": "3558", "name": "神準" },
+            { "ticker": "3380.TW", "code": "3380", "name": "明泰" }
           ]
         },
         {
@@ -358,11 +385,12 @@
           "name": "低軌衛星",
           "group": "telecom",
           "hot": true,
-          "description": "衛星本體高頻板、微波元件與地面接收設備",
+          "description": "衛星微波元件、天線測試、高頻板與地面接收設備",
           "stocks": [
-            { "ticker": "2313.TW", "code": "2313", "name": "華通" },
             { "ticker": "3491.TWO", "code": "3491", "name": "昇達科" },
-            { "ticker": "6285.TW", "code": "6285", "name": "啟碁" }
+            { "ticker": "3138.TW", "code": "3138", "name": "耀登" },
+            { "ticker": "4909.TWO", "code": "4909", "name": "新復興" },
+            { "ticker": "2313.TW", "code": "2313", "name": "華通" }
           ]
         },
         {
@@ -377,27 +405,41 @@
           ]
         },
         {
-          "id": "tw_it_services",
-          "name": "資訊服務與資安",
+          "id": "tw_cybersecurity",
+          "name": "資安服務與網安",
           "group": "services_auto",
-          "description": "企業雲端建置、資安防護與 AI 軟體整合",
+          "hot": true,
+          "description": "純資安監控 (SOC)、後量子密碼 (PQC) 與網安設備",
+          "stocks": [
+            { "ticker": "7765.TW", "code": "7765", "name": "中華資安" },
+            { "ticker": "6690.TWO", "code": "6690", "name": "安碁資訊" },
+            { "ticker": "6245.TWO", "code": "6245", "name": "立端" },
+            { "ticker": "3029.TW", "code": "3029", "name": "零壹" }
+          ]
+        },
+        {
+          "id": "tw_si_cloud",
+          "name": "系統整合與雲端 (SI)",
+          "group": "services_auto",
+          "description": "企業雲端建置、ERP 與 AI 資訊系統整合商",
           "stocks": [
             { "ticker": "6214.TW", "code": "6214", "name": "精誠" },
-            { "ticker": "3029.TW", "code": "3029", "name": "零壹" },
-            { "ticker": "2480.TW", "code": "2480", "name": "敦陽科" }
+            { "ticker": "2480.TW", "code": "2480", "name": "敦陽科" },
+            { "ticker": "6811.TWO", "code": "6811", "name": "宏碁資訊" },
+            { "ticker": "6112.TW", "code": "6112", "name": "邁達特" }
           ]
         },
         {
           "id": "tw_robotics",
-          "name": "機器人與工業自動化",
+          "name": "機器人與傳動視覺",
           "group": "services_auto",
           "hot": true,
-          "description": "傳動關節、AI 視覺辨識與精密自動化量測",
+          "description": "線性滑軌、諧波減速齒輪與 AI 機器人視覺辨識",
           "stocks": [
             { "ticker": "2049.TW", "code": "2049", "name": "上銀" },
-            { "ticker": "1590.TW", "code": "1590", "name": "亞德客-KY" },
-            { "ticker": "2359.TW", "code": "2359", "name": "所羅門" },
-            { "ticker": "2360.TW", "code": "2360", "name": "致茂" }
+            { "ticker": "1597.TW", "code": "1597", "name": "直得" },
+            { "ticker": "4571.TW", "code": "4571", "name": "鈞興-KY" },
+            { "ticker": "2359.TW", "code": "2359", "name": "所羅門" }
           ]
         },
         {
@@ -446,6 +488,54 @@
             { "ticker": "8033.TW", "code": "8033", "name": "雷虎" },
             { "ticker": "6753.TW", "code": "6753", "name": "龍德造船" }
           ]
+        },
+        {
+          "id": "tw_construction",
+          "name": "營建與資產",
+          "group": "non_tech",
+          "description": "高殖利率指標建商與房市內需資金輪動",
+          "stocks": [
+            { "ticker": "2542.TW", "code": "2542", "name": "興富發" },
+            { "ticker": "2548.TW", "code": "2548", "name": "華固" },
+            { "ticker": "2520.TW", "code": "2520", "name": "冠德" },
+            { "ticker": "5534.TW", "code": "5534", "name": "長虹" }
+          ]
+        },
+        {
+          "id": "tw_steel",
+          "name": "鋼鐵",
+          "group": "non_tech",
+          "description": "碳鋼、不鏽鋼、電爐鋼筋與基礎建設原物料",
+          "stocks": [
+            { "ticker": "2002.TW", "code": "2002", "name": "中鋼" },
+            { "ticker": "2027.TW", "code": "2027", "name": "大成鋼" },
+            { "ticker": "2006.TW", "code": "2006", "name": "東和鋼鐵" },
+            { "ticker": "2014.TW", "code": "2014", "name": "中鴻" }
+          ]
+        },
+        {
+          "id": "tw_petrochem",
+          "name": "塑化",
+          "group": "non_tech",
+          "description": "台塑四寶、油價與大宗石化景氣循環",
+          "stocks": [
+            { "ticker": "1301.TW", "code": "1301", "name": "台塑" },
+            { "ticker": "1303.TW", "code": "1303", "name": "南亞" },
+            { "ticker": "1326.TW", "code": "1326", "name": "台化" },
+            { "ticker": "6505.TW", "code": "6505", "name": "台塑化" }
+          ]
+        },
+        {
+          "id": "tw_biotech",
+          "name": "生技與新藥",
+          "group": "non_tech",
+          "description": "CDMO 委託代工、新藥研發與困難學名藥龍頭",
+          "stocks": [
+            { "ticker": "6472.TW", "code": "6472", "name": "保瑞" },
+            { "ticker": "6446.TW", "code": "6446", "name": "藥華藥" },
+            { "ticker": "1795.TW", "code": "1795", "name": "美時" },
+            { "ticker": "4743.TWO", "code": "4743", "name": "合一" }
+          ]
         }
       ]
     },
@@ -464,7 +554,7 @@
         { "id": "us_semi_core", "name": "半導體核心", "isTech": true },
         { "id": "us_ai_infra", "name": "AI 基建與電力", "isTech": true },
         { "id": "us_cloud_sw", "name": "雲端與軟體", "isTech": true },
-        { "id": "us_frontier", "name": "太空/自駕/機器人/量子", "isTech": true },
+        { "id": "us_frontier", "name": "終端與前沿科技", "isTech": true },
         { "id": "us_defense", "name": "國防與無人機", "isTech": false },
         { "id": "us_finance", "name": "金融與加密概念", "isTech": false },
         { "id": "us_non_tech", "name": "醫藥/消費/原物料", "isTech": false }
@@ -619,6 +709,19 @@
           ]
         },
         {
+          "id": "us_neocloud",
+          "name": "AI 新雲端 (Neocloud)",
+          "group": "us_ai_infra",
+          "hot": true,
+          "description": "專注 GPU 算力租賃與 AI 資料中心託管的新世代雲端商",
+          "stocks": [
+            { "ticker": "CRWV", "code": "CRWV", "name": "CoreWeave" },
+            { "ticker": "NBIS", "code": "NBIS", "name": "Nebius" },
+            { "ticker": "IREN", "code": "IREN", "name": "IREN" },
+            { "ticker": "APLD", "code": "APLD", "name": "Applied Digital" }
+          ]
+        },
+        {
           "id": "us_nuclear_ipp",
           "name": "核電與 AI 獨立發電 (IPP)",
           "group": "us_ai_infra",
@@ -634,7 +737,7 @@
         {
           "id": "us_consumer_hw",
           "name": "消費電子與終端品牌",
-          "group": "us_ai_infra",
+          "group": "us_frontier",
           "description": "手機、PC、遊戲與消費性硬體生態巨頭",
           "stocks": [
             { "ticker": "AAPL", "code": "AAPL", "name": "Apple" },
@@ -716,7 +819,7 @@
             { "ticker": "SPCX", "code": "SPCX", "name": "SpaceX" },
             { "ticker": "RKLB", "code": "RKLB", "name": "Rocket Lab" },
             { "ticker": "ASTS", "code": "ASTS", "name": "AST SpaceMobile" },
-            { "ticker": "IRDM", "code": "IRDM", "name": "Iridium" }
+            { "ticker": "GSAT", "code": "GSAT", "name": "Globalstar" }
           ]
         },
         {

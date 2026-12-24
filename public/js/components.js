@@ -450,6 +450,13 @@ export function DrilldownPanel({
                 <div class="stock-name">
                   <span>${st.name}</span>
                   <span class="stock-code num">${st.code}</span>
+                  ${st.otherSectors?.length > 0 &&
+                  html`<span
+                    class="badge-overlap"
+                    title=${`此成分股同時歸屬：${st.otherSectors.join("、")}（留意重複訊號）`}
+                  >
+                    跨: ${st.otherSectors.join(" / ")}
+                  </span>`}
                   ${st.missingStart &&
                   html`<span class="badge-hot" title=${`首筆資料：${st.firstDate || ""}`}>
                     晚於起點上市
@@ -600,8 +607,13 @@ export function SectorLeaderboard({
                     <div class="stock-tags">
                       ${s.stocks.map(
                         (st) => html`
-                          <span key=${st.ticker} class="stock-mini-tag num">
+                          <span
+                            key=${st.ticker}
+                            class=${`stock-mini-tag num ${st.otherSectors?.length ? "overlap" : ""}`}
+                            title=${st.otherSectors?.length ? `跨族群重複股，同時屬於：${st.otherSectors.join("、")}` : ""}
+                          >
                             <span>${st.name}</span>
+                            ${st.otherSectors?.length > 0 && html`<span class="overlap-dot">跨</span>`}
                             <span class=${valClass(st.ret)} style=${{ fontWeight: 700 }}>
                               ${formatPct(st.ret)}
                             </span>

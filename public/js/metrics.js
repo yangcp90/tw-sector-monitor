@@ -66,6 +66,15 @@ export function evaluateMarketWindow(marketData, benchmarkTicker, startIdx, endI
   const meta = marketData.meta || {};
   const groupsById = Object.fromEntries((marketData.groups || []).map((g) => [g.id, g]));
 
+  // Map every ticker to all sector names it belongs to (for overlap detection)
+  const tickerSectors = new Map();
+  for (const sec of marketData.sectors || []) {
+    for (const st of sec.stocks || []) {
+      if (!tickerSectors.has(st.ticker)) tickerSectors.set(st.ticker, []);
+      tickerSectors.get(st.ticker).push(sec.name);
+    }
+  }
+
   const bmSeries = prices[benchmarkTicker];
   const benchmarkReturn = computeReturn(bmSeries, startIdx, endIdx);
   const benchmarkCurve = computeCumulativeCurve(bmSeries, startIdx, endIdx);
@@ -81,6 +90,7 @@ export function evaluateMarketWindow(marketData, benchmarkTicker, startIdx, endI
       const startPrice = series ? series[startIdx] : null;
       const endPrice = series ? series[endIdx] : null;
       const missingStart = series && startPrice == null && endPrice != null;
+      const otherSectors = (tickerSectors.get(st.ticker) || []).filter((n) => n !== sector.name);
       return {
         ...st,
         latestClose: stMeta.latestClose ?? endPrice,
@@ -90,6 +100,7 @@ export function evaluateMarketWindow(marketData, benchmarkTicker, startIdx, endI
         ret,
         alpha,
         missingStart,
+        otherSectors,
       };
     });
 
